@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Cumpleaños</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+
+      /* Fondo azul */
+      background: linear-gradient(135deg, #0f172a, #1e3a8a, #60a5fa);
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .contenedor {
+      position: relative;
+      z-index: 10;
+      width: 90%;
+      max-width: 600px;
+      padding: 35px;
+
+      background: rgba(255, 255, 255, 0.88);
+
+      border-radius: 25px;
+
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+      backdrop-filter: blur(5px);
+    }
+
+    h1 {
+      color: #123b76;
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    #mensaje {
+      min-height: 80px;
+      font-size: 1.3rem;
+      color: #334155;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    /* Botón azul */
+    button {
+      border: none;
+
+      background: #2563eb;
+
+      color: white;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+
+      box-shadow: 0 5px 15px rgba(37, 99, 235, 0.45);
+
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+
+      background: #1d4ed8;
+
+      box-shadow: 0 7px 20px rgba(37, 99, 235, 0.6);
+    }
+
+
+    /* Globos */
+
+    .globo {
+      position: absolute;
+      bottom: -120px;
+      width: 45px;
+      height: 60px;
+      border-radius: 50%;
+      opacity: 0.85;
+
+      animation: subir linear infinite;
+    }
+
+    .globo::after {
+      content: "";
+      position: absolute;
+      width: 1px;
+      height: 80px;
+      background: #64748b;
+      left: 50%;
+      top: 58px;
+    }
+
+    .globo::before {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 18px;
+      width: 10px;
+      height: 10px;
+      background: inherit;
+      transform: rotate(45deg);
+    }
+
+    @keyframes subir {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-50vh) rotate(8deg);
+      }
+
+      100% {
+        transform: translateY(-120vh) rotate(-8deg);
+      }
+    }
+
+
+    /* Confeti */
+
+    .confeti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -20px;
+
+      animation: caer 3s linear forwards;
+
+      z-index: 20;
+    }
+
+    @keyframes caer {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="contenedor">
+
+    <h1>🎂 Feliz Cumpleaños 🎉</h1>
+
+    <div id="mensaje"></div>
+
+    <button onclick="celebrar()">
+      Presiona aquí
+    </button>
+
+  </div>
+
+
+  <script>
+
+    const colores = [
+      "#2563eb",
+      "#3b82f6",
+      "#60a5fa",
+      "#1e40af",
+      "#93c5fd"
+    ];
+
+
+    
+
+    for (let i = 0; i < 18; i++) {
+
+      const globo = document.createElement("div");
+
+      globo.classList.add("globo");
+
+      globo.style.left =
+        Math.random() * 100 + "vw";
+
+      globo.style.background =
+        colores[Math.floor(Math.random() * colores.length)];
+
+      globo.style.animationDuration =
+        (6 + Math.random() * 6) + "s";
+
+      globo.style.animationDelay =
+        (Math.random() * 6) + "s";
+
+      globo.style.transform =
+        `scale(${0.7 + Math.random() * 0.7})`;
+
+      document.body.appendChild(globo);
+    }
+
+
+    
+
+    function escribirTexto(texto) {
+
+      const mensaje = document.getElementById("mensaje");
+
+      mensaje.innerHTML = "";
+
+      let i = 0;
+
+      const intervalo = setInterval(() => {
+
+        mensaje.innerHTML += texto.charAt(i);
+
+        i++;
+
+        if (i >= texto.length) {
+          clearInterval(intervalo);
+        }
+
+      }, 50);
+    }
+
+
+    
+
+    function crearConfeti() {
+
+      for (let i = 0; i < 80; i++) {
+
+        const confeti = document.createElement("div");
+
+        confeti.classList.add("confeti");
+
+        confeti.style.left =
+          Math.random() * 100 + "vw";
+
+        confeti.style.background =
+          colores[Math.floor(Math.random() * colores.length)];
+
+        confeti.style.animationDuration =
+          (2 + Math.random() * 3) + "s";
+
+        confeti.style.animationDelay =
+          Math.random() * 1.5 + "s";
+
+        document.body.appendChild(confeti);
+
+        setTimeout(() => {
+          confeti.remove();
+        }, 5000);
+      }
+    }
+
+
+    
+
+    function celebrar() {
+
+      escribirTexto(
+        "Feliz cumpleaños manote 🎂🎉, " +
+        "que Dios te siga bendiciendo, " +
+        "que cumplas muchos años más, " +
+        "éxitos al profe más crack de matemáticas " +
+        "y que tengas un excelente día pri, te quiero mucho."
+      );
+
+      crearConfeti();
+    }
+
+  </script>
+
+</body>
+</html>
+
